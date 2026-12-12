@@ -56,7 +56,7 @@ def mapping(value, name):
 @contextmanager
 def connect(path, initialize=False):
     path = Path(path).expanduser().resolve()
-    # Installed layout is PLUGIN/skills/neqsim-session/scripts/this_file.
+    # Installed layout is PLUGIN/skills/neqsim/scripts/this_file.
     plugin = Path(__file__).resolve().parents[3]
     if path.is_relative_to(plugin):
         raise ValueError("store history outside the plugin directory")

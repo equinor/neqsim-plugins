@@ -18,9 +18,9 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
-        with ZipFile(ROOT / "dist/neqsim-session.zip") as bundle:
+        with ZipFile(ROOT / "dist/neqsim.zip") as bundle:
             bundle.extractall(root)
-        skill = root / "skills/neqsim-session"
+        skill = root / "skills/neqsim"
         scripts = skill / "scripts"
         sys.path.insert(0, str(scripts))
         import local_first

@@ -7,10 +7,10 @@
   },
   "plugins": [
     {
-      "name": "neqsim-session",
+      "name": "neqsim",
       "displayName": "NeqSim",
       "description": "Calculate fluid properties, phase equilibria and process flowsheets with NeqSim's open-source Java engine.",
-      "source": "./plugins/neqsim-session",
+      "source": "./plugins/neqsim",
       "category": "Engineering",
       "tags": [
         "thermodynamics",

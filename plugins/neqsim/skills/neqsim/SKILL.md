@@ -1,5 +1,5 @@
 ---
-name: neqsim-session
+name: neqsim
 description: Run NeqSim thermodynamic and process calculations in the current session and find the appropriate core or community NeqSim agent or skill. Use for phase equilibrium, PVT, fluid properties, process flowsheets and NeqSim engineering workflows.
 ---
 

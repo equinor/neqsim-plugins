@@ -30,7 +30,7 @@ python tests/enterprise_upgrade.py
 ```
 
 Use a disposable client profile. Add a copy of north-v1 as a local marketplace
-and install north-study@north-lab alongside neqsim-session. Stage north-v2
+and install north-study@north-lab alongside neqsim. Stage north-v2
 at the same marketplace path, reload and verify version 1.1.0. Restore the
 first directory and confirm version 1.0.0. Use a fresh session after changes.
 The fixture adds absolute bar inputs to the original kPa-only mapper.

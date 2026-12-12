@@ -8,10 +8,10 @@
   },
   "plugins": [
     {
-      "name": "neqsim-session",
+      "name": "neqsim",
       "description": "Calculate fluid properties, phase equilibria and process flowsheets with NeqSim's open-source Java engine.",
-      "source": "./plugins/neqsim-session",
-      "version": "0.1.7",
+      "source": "./plugins/neqsim",
+      "version": "0.1.8",
       "author": {
         "name": "Equinor / NeqSim",
         "url": "https://github.com/equinor/neqsim"

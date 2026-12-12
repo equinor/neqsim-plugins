@@ -146,9 +146,9 @@ async def study(scripts):
 
 if __name__ == "__main__":
     with TemporaryDirectory() as tmp:
-        with ZipFile(ROOT / "dist/neqsim-session.zip") as archive:
+        with ZipFile(ROOT / "dist/neqsim.zip") as archive:
             archive.extractall(tmp)
-        result = asyncio.run(study(Path(tmp) / "skills/neqsim-session/scripts"))
+        result = asyncio.run(study(Path(tmp) / "skills/neqsim/scripts"))
         if len(sys.argv) > 1:
             with Path(sys.argv[1]).open("x", encoding="utf-8") as f:
                 json.dump(result, f, indent=2, allow_nan=False)

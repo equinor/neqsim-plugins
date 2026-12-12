@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
-REFS = ROOT / "plugins/neqsim-session/skills/neqsim-session/references"
+REFS = ROOT / "plugins/neqsim/skills/neqsim/references"
 JUNIT_SHA = "b016ef6b1c3454d6d7c2c88ce081dabf289699686af6622d6e4e2e1b54b4a2fc"
 TESTS = """
 thermodynamicoperations.flashops.saturationops.HydrateAutomaticWaterReferenceTest

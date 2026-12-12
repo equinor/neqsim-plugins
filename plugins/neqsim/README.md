@@ -10,20 +10,20 @@ Run thermodynamic flashes and process studies in a Claude, ChatGPT, Codex or Cop
 
 | Client | Command or steps |
 | --- | --- |
-| Claude | `/plugin install neqsim-session --marketplace equinor/neqsim-plugins` |
-| GitHub Copilot CLI | `copilot plugin marketplace add equinor/neqsim-plugins`, then `copilot plugin install neqsim-session@neqsim-plugins` |
-| VS Code (Copilot) | Add `equinor/neqsim-plugins` as a plugin marketplace in the Agent Customizations editor, then install **neqsim-session** |
-| Codex | `codex plugin marketplace add equinor/neqsim-plugins`, then `codex plugin add neqsim-session@neqsim-plugins` |
-| ChatGPT | **Plugins → Add**, then choose the built `neqsim-session.zip` |
+| Claude | `/plugin install neqsim --marketplace equinor/neqsim-plugins` |
+| GitHub Copilot CLI | `copilot plugin marketplace add equinor/neqsim-plugins`, then `copilot plugin install neqsim@neqsim-plugins` |
+| VS Code (Copilot) | Add `equinor/neqsim-plugins` as a plugin marketplace in the Agent Customizations editor, then install **neqsim** |
+| Codex | `codex plugin marketplace add equinor/neqsim-plugins`, then `codex plugin add neqsim@neqsim-plugins` |
+| ChatGPT | **Plugins → Add**, then choose the built `neqsim.zip` |
 
-The plugin is listed as **NeqSim** in Claude, Codex and ChatGPT, and as `neqsim-session` in Copilot and VS Code.
+The plugin is listed as **NeqSim** in Claude, Codex and ChatGPT, and as `neqsim` in Copilot and VS Code.
 
 ## First calculation
 
 Use Java 21 and Python 3.12. From the installed plugin directory, run the public methane and water example.
 
 ```sh
-cd skills/neqsim-session
+cd skills/neqsim
 python scripts/local_first.py runFlash --require-mcp < references/methane-water.json
 ```
 
@@ -31,4 +31,4 @@ The first run downloads and verifies the NeqSim 3.31.0 runner. The bundled clien
 
 ## Engineering use
 
-The session may run in a cloud sandbox. Use only data approved for that environment. The plugin does not automatically forward cases to a hosted server. Save optional engineering history outside the plugin folder. Check convergence, balances, assumptions and model applicability before using results for design. See [the workflow instructions](skills/neqsim-session/SKILL.md) for study examples and limitations.
+The session may run in a cloud sandbox. Use only data approved for that environment. The plugin does not automatically forward cases to a hosted server. Save optional engineering history outside the plugin folder. Check convergence, balances, assumptions and model applicability before using results for design. See [the workflow instructions](skills/neqsim/SKILL.md) for study examples and limitations.

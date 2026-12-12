@@ -83,7 +83,7 @@ class StdioSession:
                     "protocolVersion": "2025-03-26",
                     "capabilities": {},
                     "clientInfo": {
-                        "name": "neqsim-session",
+                        "name": "neqsim",
                         "version": client_version(),
                     },
                 },

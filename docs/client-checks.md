@@ -25,7 +25,7 @@ approval or successful host execution.
 
 Tested with fresh temporary user profiles on Linux, Python 3.12, Java 21 and
 session 0.1.4. Added a local checkout using each CLI's plugin marketplace
-command and installed neqsim-session@neqsim-plugins. Confirmed the installed
+command and installed neqsim-session@neqsim-plugins (the plugin name at that time). Confirmed the installed
 and enabled status. For each installed skill root (live checkout for Copilot),
 ran the description search and flash scripts directly. All three resolved
 pvt-agent and returned wet gas water mole fraction 0.000686814379 at 20 °C.
@@ -46,10 +46,10 @@ The distribution has not been submitted to any public directory.
 
 | Client | Reads | What users see |
 | --- | --- | --- |
-| Claude | `plugins/neqsim-session/.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` | **NeqSim**, description, author, homepage, repository, licence, keywords, category and tags. No logo outside Anthropic's directory |
-| ChatGPT and Codex | `extensions["com.openai"].interface` in `plugins/neqsim-session/plugin.json` and `.agents/plugins/marketplace.json` | **NeqSim** with the logo, composer icon, brand colour, short and long description, capabilities and starter prompts |
-| Copilot CLI | `plugins/neqsim-session/plugin.json` and `.github/plugin/marketplace.json` | `neqsim-session` with description, version, author, category, keywords and tags. Text only |
-| VS Code | The same manifest and marketplace as Copilot CLI | `neqsim-session` with description, publisher, included skills and the plugin README, which opens with the logo |
+| Claude | `plugins/neqsim/.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` | **NeqSim**, description, author, homepage, repository, licence, keywords, category and tags. No logo outside Anthropic's directory |
+| ChatGPT and Codex | `extensions["com.openai"].interface` in `plugins/neqsim/plugin.json` and `.agents/plugins/marketplace.json` | **NeqSim** with the logo, composer icon, brand colour, short and long description, capabilities and starter prompts |
+| Copilot CLI | `plugins/neqsim/plugin.json` and `.github/plugin/marketplace.json` | `neqsim` with description, version, author, category, keywords and tags. Text only |
+| VS Code | The same manifest and marketplace as Copilot CLI | `neqsim` with description, publisher, included skills and the plugin README, which opens with the logo |
 
 Keep `author`, `homepage`, `repository` and `keywords` identical in the two
 manifests. The root manifest follows Agent Plugins 1.0, which reports unknown

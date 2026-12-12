@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "neqsim-session",
+      "name": "neqsim",
       "source": {
         "source": "local",
-        "path": "./plugins/neqsim-session"
+        "path": "./plugins/neqsim"
       },
       "policy": {
         "installation": "AVAILABLE",

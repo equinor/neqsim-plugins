@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULE = ROOT / "plugins/neqsim-session/skills/neqsim-session/scripts/engineering_history.py"
+MODULE = ROOT / "plugins/neqsim/skills/neqsim/scripts/engineering_history.py"
 spec = importlib.util.spec_from_file_location("history", MODULE)
 history = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(history)
