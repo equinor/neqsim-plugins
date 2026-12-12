@@ -10,12 +10,17 @@ import sys
 import threading
 import time
 from pathlib import Path
+
+# Hosts that set PYTHONSAFEPATH=1 (or run python -P) omit the script directory.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 from mcp_session import (
     RELEASE,
     JAR_NAME,
     java_environment,
     payloads_failed,
     resolve_jar,
+    sdk_supported,
     verified,
 )
 
@@ -222,6 +227,12 @@ def main():
     group.add_argument("--list", action="store_true")
     group.add_argument("--describe", metavar="TOOL")
     group.add_argument("--call", metavar="TOOL")
+    group.add_argument(
+        "--batch",
+        metavar="TOOL",
+        help="read a JSON array of argument objects from stdin and run them in "
+        "one Java process; print one response per line in input order",
+    )
     args = parser.parse_args()
     java = shutil.which("java")
     if args.doctor:
@@ -235,6 +246,7 @@ def main():
                     "runner": str(path),
                     "usable": usable,
                     "python_mcp_sdk_required": False,
+                    "python_mcp_sdk_supported": sdk_supported(),
                 }
             )
         )
@@ -246,12 +258,25 @@ def main():
         if args.list:
             print(json.dumps(sorted(tools), indent=2))
             return 0
-        name = args.describe or args.call
+        name = args.describe or args.call or args.batch
         if name not in tools:
             raise ValueError(f"MCP tool not advertised: {name}")
         if args.describe:
             print(json.dumps(tools[name]["inputSchema"], indent=2))
             return 0
+        if args.batch:
+            cases = json.load(sys.stdin)
+            if not isinstance(cases, list) or not all(
+                isinstance(case, dict) for case in cases
+            ):
+                raise ValueError("--batch expects a JSON array of argument objects")
+            failed = False
+            # Each case is sent once. A transport error stops the batch unreplayed.
+            for case in cases:
+                response = invoke(session, name, case)
+                print(json.dumps(response, ensure_ascii=False, allow_nan=False))
+                failed = failed or engineering_failed(response)
+            return int(failed)
         response = invoke(session, name, json.load(sys.stdin))
         print(json.dumps(response, ensure_ascii=False, allow_nan=False))
         return int(engineering_failed(response))

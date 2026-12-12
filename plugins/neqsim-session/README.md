@@ -19,7 +19,7 @@ cd skills/neqsim-session
 python scripts/local_first.py runFlash --require-mcp < references/methane-water.json
 ```
 
-The first run downloads and verifies the NeqSim 3.31.0 runner. The bundled client works without the Python MCP SDK. Run `python scripts/mcp_stdio.py --doctor` to inspect Java discovery and runner availability. For offline use, cache the verified runner first and set `NEQSIM_OFFLINE=1`. For multi-call SDK sessions and direct Java calculations through Python, install `mcp==1.29.0` and `neqsim==3.31.0` in a virtual environment.
+The first run downloads and verifies the NeqSim 3.31.0 runner. The bundled client works without the Python MCP SDK and is also used when the host has a different major SDK version preinstalled. Use `python scripts/mcp_stdio.py --batch TOOL` with a JSON array of cases to run a sweep in one Java process. Run `python scripts/mcp_stdio.py --doctor` to inspect Java discovery and runner availability. For offline use, cache the verified runner first and set `NEQSIM_OFFLINE=1`. For multi-call SDK sessions and direct Java calculations through Python, install `mcp==1.29.0` and `neqsim==3.31.0` in a virtual environment.
 
 ## Engineering use
 

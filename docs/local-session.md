@@ -21,6 +21,12 @@ the dependencies, cache the runner and set NEQSIM_OFFLINE=1. An explicit
 NEQSIM_MCP_JAR is an operator-trusted override. The automatic direct fallback
 is limited to the explicit public wet-gas fixture and startup failures.
 Set NEQSIM_REQUIRE_MCP=1 to stop instead. No business case is forwarded.
+The SDK route requires mcp 1.x. Without it, or with another major version
+preinstalled by the host, the bundled standard-library client is used.
+The scripts add their own directory to the import path, so hosts that set
+PYTHONSAFEPATH=1 need no PYTHONPATH. For several cases of one tool, run
+`python scripts/mcp_stdio.py --batch runFlash < cases.json` with a JSON array
+of argument objects. One Java process serves the whole array.
 When the model or output is unsupported, construct the exact case locally
 through the full API. Respect denials and engineering error responses.
 
