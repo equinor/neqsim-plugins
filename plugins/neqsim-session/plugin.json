@@ -4,6 +4,21 @@
   "version": "0.1.7",
   "description": "Run NeqSim thermodynamics and process studies locally in a session with Java and Python. Search engineering workflows and generate checked field reports.",
   "license": "Apache-2.0",
+  "author": {
+    "name": "Equinor / NeqSim",
+    "url": "https://github.com/equinor/neqsim"
+  },
+  "homepage": "https://equinor.github.io/neqsimhome/",
+  "repository": "https://github.com/equinor/neqsim-plugins",
+  "keywords": [
+    "thermodynamics",
+    "process-simulation",
+    "pvt",
+    "phase-equilibrium",
+    "flow-assurance",
+    "oil-and-gas",
+    "engineering"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
@@ -19,6 +34,7 @@
         ],
         "websiteURL": "https://equinor.github.io/neqsimhome/",
         "supportURL": "https://github.com/equinor/neqsim/discussions",
+        "brandColor": "#1C2D40",
         "logo": "./assets/neqsim-logo.png",
         "composerIcon": "./assets/neqsim-icon.png",
         "defaultPrompt": [
