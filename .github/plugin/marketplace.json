@@ -8,7 +8,7 @@
       "name": "neqsim-session",
       "description": "Calculate fluid properties, phase equilibria and process flowsheets with NeqSim's open-source Java engine.",
       "source": "./plugins/neqsim-session",
-      "version": "0.1.6"
+      "version": "0.1.7"
     }
   ]
 }

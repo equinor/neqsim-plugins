@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "neqsim-session",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Run NeqSim thermodynamics and process studies locally in a session with Java and Python. Search engineering workflows and generate checked field reports.",
   "license": "Apache-2.0",
   "extensions": {
