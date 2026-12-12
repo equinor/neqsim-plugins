@@ -1,16 +1,24 @@
 {
   "name": "neqsim-plugins",
+  "description": "NeqSim local physics and process simulation workflows for education and engineering.",
   "owner": {
-    "name": "Equinor / NeqSim"
+    "name": "Equinor / NeqSim",
+    "url": "https://github.com/equinor/neqsim"
   },
   "plugins": [
     {
       "name": "neqsim-session",
+      "displayName": "NeqSim",
       "description": "Calculate fluid properties, phase equilibria and process flowsheets with NeqSim's open-source Java engine.",
-      "source": "./plugins/neqsim-session"
+      "source": "./plugins/neqsim-session",
+      "category": "Engineering",
+      "tags": [
+        "thermodynamics",
+        "process-simulation",
+        "pvt",
+        "oil-and-gas"
+      ],
+      "homepage": "https://equinor.github.io/neqsimhome/"
     }
-  ],
-  "metadata": {
-    "description": "NeqSim local physics and process simulation workflows for education and engineering."
-  }
+  ]
 }

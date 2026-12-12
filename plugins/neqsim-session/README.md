@@ -2,6 +2,14 @@
 
 Run thermodynamic flashes and process studies in a Claude, ChatGPT, Codex or Copilot session with permission to start local processes. Search the pinned public catalog for engineering and teaching workflows.
 
+## Install in Claude
+
+```
+/plugin install neqsim-session --marketplace equinor/neqsim-plugins
+```
+
+The plugin is listed as **NeqSim** in the Engineering category.
+
 ## First calculation
 
 Use Java 21 and Python 3.12. From the installed plugin directory, run the public methane and water example.

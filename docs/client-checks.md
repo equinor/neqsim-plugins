@@ -41,3 +41,19 @@ the live directory at each revision. Codex refreshed via removal and
 reinstallation in a disposable profile. The separate adapter test checks
 calculation parity. Claude plugin and marketplace validation passed.
 The distribution has not been submitted to any public directory.
+
+## How the plugin is presented in Claude
+
+Claude shows the plugin under `displayName` (NeqSim) with the description,
+author, homepage, repository, licence and keywords from
+`plugins/neqsim-session/.claude-plugin/plugin.json`. The marketplace entry in
+`.claude-plugin/marketplace.json` adds the category and search tags and is what
+users see before installing. A value set on the entry overrides the manifest.
+
+`icon`, `documentationUrl` and `supportUrl` are read only by Anthropic's plugin
+directory when a plugin is submitted there. Claude ignores them for a plugin
+installed from this marketplace or uploaded as a ZIP, so the logo appears only
+in a directory listing. Keep them in `plugin.json`; a marketplace entry rejects
+them as unknown fields. The icon is the square mark without the wordmark
+because it stays legible at small sizes. `tests/test_claude_listing.py` checks
+these fields offline.
