@@ -41,3 +41,28 @@ the live directory at each revision. Codex refreshed via removal and
 reinstallation in a disposable profile. The separate adapter test checks
 calculation parity. Claude plugin and marketplace validation passed.
 The distribution has not been submitted to any public directory.
+
+## How the plugin is presented in each client
+
+| Client | Reads | What users see |
+| --- | --- | --- |
+| Claude | `plugins/neqsim-session/.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` | **NeqSim**, description, author, homepage, repository, licence, keywords, category and tags. No logo outside Anthropic's directory |
+| ChatGPT and Codex | `extensions["com.openai"].interface` in `plugins/neqsim-session/plugin.json` and `.agents/plugins/marketplace.json` | **NeqSim** with the logo, composer icon, brand colour, short and long description, capabilities and starter prompts |
+| Copilot CLI | `plugins/neqsim-session/plugin.json` and `.github/plugin/marketplace.json` | `neqsim-session` with description, version, author, category, keywords and tags. Text only |
+| VS Code | The same manifest and marketplace as Copilot CLI | `neqsim-session` with description, publisher, included skills and the plugin README, which opens with the logo |
+
+Keep `author`, `homepage`, `repository` and `keywords` identical in the two
+manifests. The root manifest follows Agent Plugins 1.0, which reports unknown
+top-level fields, so client-specific presentation stays under `extensions`.
+Copilot and VS Code have no display-name or icon field; the plugin README is
+the place for the logo there.
+
+In Claude, `icon`, `documentationUrl` and `supportUrl` are read only by
+Anthropic's plugin directory when a plugin is submitted there. Keep them in
+the Claude `plugin.json`; a marketplace entry rejects them as unknown fields.
+The Claude icon is the square mark without the wordmark because it stays
+legible at small sizes. A value set on a Claude marketplace entry overrides
+the manifest.
+
+`tests/test_listings.py` checks these fields offline. Rendering inside each
+authenticated client remains a manual check.

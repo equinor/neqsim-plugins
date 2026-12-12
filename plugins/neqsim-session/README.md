@@ -1,6 +1,22 @@
+<p align="center">
+  <img src="./assets/neqsim-logo.png" alt="NeqSim" width="160">
+</p>
+
 # NeqSim
 
 Run thermodynamic flashes and process studies in a Claude, ChatGPT, Codex or Copilot session with permission to start local processes. Search the pinned public catalog for engineering and teaching workflows.
+
+## Install
+
+| Client | Command or steps |
+| --- | --- |
+| Claude | `/plugin install neqsim-session --marketplace equinor/neqsim-plugins` |
+| GitHub Copilot CLI | `copilot plugin marketplace add equinor/neqsim-plugins`, then `copilot plugin install neqsim-session@neqsim-plugins` |
+| VS Code (Copilot) | Add `equinor/neqsim-plugins` as a plugin marketplace in the Agent Customizations editor, then install **neqsim-session** |
+| Codex | `codex plugin marketplace add equinor/neqsim-plugins`, then `codex plugin add neqsim-session@neqsim-plugins` |
+| ChatGPT | **Plugins → Add**, then choose the built `neqsim-session.zip` |
+
+The plugin is listed as **NeqSim** in Claude, Codex and ChatGPT, and as `neqsim-session` in Copilot and VS Code.
 
 ## First calculation
 
