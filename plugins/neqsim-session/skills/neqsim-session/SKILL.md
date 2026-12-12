@@ -11,7 +11,10 @@ Start the official Java MCP server **inside the current Claude, ChatGPT, Codex o
 python scripts/mcp_stdio.py --list
 python scripts/mcp_stdio.py --describe runFlash
 python scripts/local_first.py runFlash < references/methane-water.json
+python scripts/mcp_stdio.py --batch runFlash < cases.json
 ```
+
+For a sweep or several cases of one tool, put the argument objects in one JSON array and use `--batch`. It starts Java once, sends each case once and prints one response per line in input order. The scripts locate their own directory, so they also run where the host sets `PYTHONSAFEPATH=1`. The SDK route is used only with the tested `mcp` 1.x. With no SDK or another major version preinstalled, the router uses the bundled client. `--doctor` reports `python_mcp_sdk_supported`.
 
 The local router returns the execution route and preserves the MCP envelope.
 It can fall back automatically only for the exact public CPA exercise at 20–30 °C

@@ -7,6 +7,9 @@ import os
 from pathlib import Path
 import sys
 
+# Hosts that set PYTHONSAFEPATH=1 (or run python -P) omit the script directory.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 REF = Path(__file__).resolve().parent.parent / "references"
 
 
@@ -37,10 +40,15 @@ async def execute(name, arguments, *, allow_lab=True):
         raise ValueError("Expected JSON object arguments")
     invoked = False
     try:
-        from mcp_session import available_tools, open_session, response_failed
-        from importlib.util import find_spec
+        from mcp_session import (
+            available_tools,
+            open_session,
+            response_failed,
+            sdk_supported,
+        )
 
-        if find_spec("mcp") is None:
+        # A missing SDK or an untested major version uses the bundled client.
+        if not sdk_supported():
             from mcp_stdio import call, engineering_failed
 
             def mark_invoked():

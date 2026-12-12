@@ -17,6 +17,22 @@ RELEASE = "3.31.0"
 JAR_NAME = f"neqsim-mcp-server-{RELEASE}-runner.jar"
 JAR_URL = f"https://github.com/equinor/neqsim/releases/download/v{RELEASE}/{JAR_NAME}"
 SHA256 = "937959d051ab3689289839fc59e5f1d0595b6515d9966d9588220efc4141f20e"
+SDK_VERSION = "1.29.0"
+
+
+def sdk_supported():
+    """True only when the installed Python MCP SDK shares the tested major version.
+
+    A host may preinstall another major release whose client API differs. The
+    bundled standard-library client in mcp_stdio.py is used in that case.
+    """
+    from importlib.metadata import PackageNotFoundError, version
+
+    try:
+        installed = version("mcp")
+    except PackageNotFoundError:
+        return False
+    return installed.split(".")[0] == SDK_VERSION.split(".")[0]
 
 
 def verified(path):
@@ -77,6 +93,12 @@ def java_environment():
 @asynccontextmanager
 async def open_session():
     """Reuse a single Java process across tool discovery and a complete study."""
+    if not sdk_supported():
+        raise ImportError(
+            f"open_session needs the Python MCP SDK mcp=={SDK_VERSION} (same major "
+            "version). Install it in a virtual environment or use mcp_stdio.py, "
+            "which needs no SDK."
+        )
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
 

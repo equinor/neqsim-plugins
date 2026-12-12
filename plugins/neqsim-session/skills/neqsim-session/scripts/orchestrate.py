@@ -8,6 +8,10 @@ import json
 import math
 from pathlib import Path
 import re
+import sys
+
+# Hosts that set PYTHONSAFEPATH=1 (or run python -P) omit the script directory.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 REFS = Path(__file__).resolve().parents[1] / "references"
 ROLES = {

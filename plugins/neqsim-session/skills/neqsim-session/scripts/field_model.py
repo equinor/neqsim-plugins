@@ -1,6 +1,12 @@
 """Synthetic pressure snapshots with NeqSim well inflow, gathering, separation and export."""
 
 import math
+from pathlib import Path
+import sys
+
+# Hosts that set PYTHONSAFEPATH=1 (or run python -P) omit the script directory.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 from separation_train import FEED, eq, vector, train, enthalpy, jneqsim
 
 
