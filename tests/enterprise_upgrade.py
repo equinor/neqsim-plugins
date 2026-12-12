@@ -15,9 +15,9 @@ from package import create
 def main():
     with TemporaryDirectory() as tmp:
         directory = Path(tmp)
-        with ZipFile(ROOT / "dist/neqsim-session.zip") as public:
+        with ZipFile(ROOT / "dist/neqsim.zip") as public:
             public.extractall(directory / "public")
-        public = directory / "public/skills/neqsim-session"
+        public = directory / "public/skills/neqsim"
         sys.path.insert(0, str(public / "scripts"))
         from flash import methane_water_flash
 

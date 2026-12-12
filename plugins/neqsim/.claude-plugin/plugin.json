@@ -1,7 +1,7 @@
 {
-  "name": "neqsim-session",
+  "name": "neqsim",
   "displayName": "NeqSim",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Run NeqSim thermodynamics and process studies locally in a session with Java and Python. Search engineering workflows and generate checked field reports.",
   "license": "Apache-2.0",
   "author": {
@@ -20,6 +20,6 @@
     "engineering"
   ],
   "icon": "./assets/neqsim-icon.png",
-  "documentationUrl": "https://github.com/equinor/neqsim-plugins/blob/main/plugins/neqsim-session/README.md",
+  "documentationUrl": "https://github.com/equinor/neqsim-plugins/blob/main/plugins/neqsim/README.md",
   "supportUrl": "https://github.com/equinor/neqsim/discussions"
 }

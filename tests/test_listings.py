@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN = ROOT / "plugins/neqsim-session"
+PLUGIN = ROOT / "plugins/neqsim"
 # Read only by Anthropic's directory and rejected as unknown in a marketplace entry.
 DIRECTORY_ONLY = {
     "icon",

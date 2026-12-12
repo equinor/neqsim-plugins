@@ -18,14 +18,14 @@ def main():
     record = {"CH4_pct": 90, "H2O_pct": 10, "kPa_abs": 4000, "degC": 25}
     permissions = {"study", "release-report"}
     tenant = manifest["namespace"]
-    for name in ("neqsim-session.zip", "neqsim-public-packs.zip"):
+    for name in ("neqsim.zip", "neqsim-public-packs.zip"):
         with ZipFile(ROOT / "dist" / name) as bundle:
             for item in bundle.namelist():
                 assert tenant not in item and tenant.encode() not in bundle.read(item)
     with TemporaryDirectory() as tmp:
-        with ZipFile(ROOT / "dist/neqsim-session.zip") as bundle:
+        with ZipFile(ROOT / "dist/neqsim.zip") as bundle:
             bundle.extractall(tmp)
-        skill = Path(tmp) / "skills/neqsim-session"
+        skill = Path(tmp) / "skills/neqsim"
         refs = skill / "references"
         sys.path.insert(0, str(skill / "scripts"))
         from flash import methane_water_flash

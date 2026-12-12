@@ -16,7 +16,7 @@ from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
 SKILL = (
-    Path(__file__).resolve().parents[1] / "plugins/neqsim-session/skills/neqsim-session"
+    Path(__file__).resolve().parents[1] / "plugins/neqsim/skills/neqsim"
 )
 sys.path.insert(0, str(SKILL / "scripts"))
 from mcp_session import available_tools, resolve_jar, response_failed, verified

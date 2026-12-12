@@ -58,7 +58,7 @@ def check_catalog(scripts):
 def main():
     with (
         TemporaryDirectory() as tmp,
-        ZipFile(ROOT / "dist/neqsim-session.zip") as archive,
+        ZipFile(ROOT / "dist/neqsim.zip") as archive,
     ):
         manifest = json.loads(archive.read("plugin.json"))
         assert "local_first.py" in archive.read("README.md").decode("utf-8")
@@ -71,7 +71,7 @@ def main():
             )
         # Direct marketplace installs use the tracked Claude manifest, not the ZIP.
         tracked_claude = json.loads(
-            (ROOT / "plugins/neqsim-session/.claude-plugin/plugin.json").read_text()
+            (ROOT / "plugins/neqsim/.claude-plugin/plugin.json").read_text()
         )
         for field in ("name", "version", "description", "license"):
             assert (
@@ -90,7 +90,7 @@ def main():
             width, height = struct.unpack_from(">II", image, 16)
             assert width == height and 48 <= width <= 4096
         archive.extractall(tmp)
-        scripts = Path(tmp) / "skills/neqsim-session/scripts"
+        scripts = Path(tmp) / "skills/neqsim/scripts"
         check_catalog(scripts)
         assert (scripts.parent / "references/engineering-history.md").is_file()
         with TemporaryDirectory() as project:

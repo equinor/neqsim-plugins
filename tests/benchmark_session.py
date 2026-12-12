@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 async def benchmark(folder):
-    scripts = folder / "skills/neqsim-session/scripts"
+    scripts = folder / "skills/neqsim/scripts"
     sys.path.insert(0, str(scripts))
     from mcp_session import available_tools, open_session, verified, resolve_jar
     from water_lab import check
@@ -96,6 +96,6 @@ async def benchmark(folder):
 
 if __name__ == "__main__":
     with TemporaryDirectory() as tmp:
-        with ZipFile(ROOT / "dist/neqsim-session.zip") as bundle:
+        with ZipFile(ROOT / "dist/neqsim.zip") as bundle:
             bundle.extractall(tmp)
         asyncio.run(benchmark(Path(tmp)))

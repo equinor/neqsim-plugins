@@ -10,10 +10,10 @@ See the [local execution guide](docs/local-session.md) for Claude and ChatGPT, w
 
 | Client | Installation from this repository |
 | --- | --- |
-| Codex | Run `codex plugin marketplace add equinor/neqsim-plugins`, then `codex plugin add neqsim-session@neqsim-plugins`. |
-| Claude Code | Run `/plugin marketplace add equinor/neqsim-plugins`, then `/plugin install neqsim-session@neqsim-plugins`. |
-| GitHub Copilot CLI | Run `copilot plugin marketplace add equinor/neqsim-plugins`, then `copilot plugin install neqsim-session@neqsim-plugins`. The repository can also be added as a plugin marketplace in VS Code. |
-| ChatGPT | Open **Plugins → Add**, choose the built `neqsim-session.zip`, then select **Add plugin**. The package appears as **NeqSim** with the subtitle *Process simulation and PVT*. |
+| Codex | Run `codex plugin marketplace add equinor/neqsim-plugins`, then `codex plugin add neqsim@neqsim-plugins`. |
+| Claude Code | Run `/plugin marketplace add equinor/neqsim-plugins`, then `/plugin install neqsim@neqsim-plugins`. |
+| GitHub Copilot CLI | Run `copilot plugin marketplace add equinor/neqsim-plugins`, then `copilot plugin install neqsim@neqsim-plugins`. The repository can also be added as a plugin marketplace in VS Code. |
+| ChatGPT | Open **Plugins → Add**, choose the built `neqsim.zip`, then select **Add plugin**. The package appears as **NeqSim** with the subtitle *Process simulation and PVT*. |
 
 Try “Use NeqSim to flash a feed of 90 mol% methane and 10 mol% water at 20 °C and 40 bara using SRK-CPA. Report both phase compositions and check the component balances.” An executor with compatible Python and Java can run it in the conversation. Browser access to an executor, a JVM and package downloads depends on the environment. The session plugin has no external calculation endpoint. The dependency-free stdio client requires only Python 3.10+, Java 21+ and the verified runner JAR. See [hosted MCP deployment](docs/hosted-mcp.md).
 
@@ -23,15 +23,15 @@ To reproduce from this checkout with Java 21 and Python 3.12, use a virtual envi
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install mcp==1.29.0 neqsim==3.31.0
-python plugins/neqsim-session/skills/neqsim-session/scripts/mcp_stdio.py --list
-python plugins/neqsim-session/skills/neqsim-session/scripts/mcp_stdio.py --call runFlash < plugins/neqsim-session/skills/neqsim-session/references/methane-water.json
-python plugins/neqsim-session/skills/neqsim-session/scripts/flash.py
-python plugins/neqsim-session/skills/neqsim-session/scripts/catalog.py pvt --kind agent
+python plugins/neqsim/skills/neqsim/scripts/mcp_stdio.py --list
+python plugins/neqsim/skills/neqsim/scripts/mcp_stdio.py --call runFlash < plugins/neqsim/skills/neqsim/references/methane-water.json
+python plugins/neqsim/skills/neqsim/scripts/flash.py
+python plugins/neqsim/skills/neqsim/scripts/catalog.py pvt --kind agent
 ```
 
 On Windows PowerShell activate the environment with `.\.venv\Scripts\Activate.ps1`. For MCP on PowerShell, pipe the input using `Get-Content -Raw PATH_TO_JSON | python PATH_TO_MCP_SCRIPT --call runFlash`. The first MCP run downloads the official 3.31.0 Java runner and verifies its SHA-256. Subsequent starts use the cached JAR. Set `NEQSIM_MCP_JAR` for an existing trusted runner, `NEQSIM_MCP_CACHE` for a different cache directory or `JAVA_TOOL_OPTIONS` for a larger study. Once the JAR, wheel and JVM are available, the calculation runs offline. The Python binding calls the Java engine in the same process. For another fluid or flowsheet, use the appropriate upstream agent and the full NeqSim API.
 
-The session ZIP includes the NeqSim wordmark for the listing and the circular emblem for the chat composer. Both are square crops of the [original NeqSim artwork](https://github.com/equinor/neqsimhome/blob/1c1c406d68362c267aa4064dbbf2ea0aa80db5e8/figures/neqsimlogocircleflat.PNG). Edit the listing text and image paths in `plugins/neqsim-session/plugin.json`. The build copies those fields into the compatibility manifest used by older ZIP importers.
+The session ZIP includes the NeqSim wordmark for the listing and the circular emblem for the chat composer. Both are square crops of the [original NeqSim artwork](https://github.com/equinor/neqsimhome/blob/1c1c406d68362c267aa4064dbbf2ea0aa80db5e8/figures/neqsimlogocircleflat.PNG). Edit the listing text and image paths in `plugins/neqsim/plugin.json`. The build copies those fields into the compatibility manifest used by older ZIP importers.
 
 ## Find a workflow
 
@@ -50,7 +50,7 @@ python tools/build.py --fetch --workspace ../neqsim-public-sources
 
 | Output | Contents |
 | --- | --- |
-| `dist/neqsim-session.zip` | Portable session skill, session-local Java MCP launcher, direct Python flash example and searchable pinned index of every public core/community agent and skill. Reading an indexed workflow requires GitHub access, a source checkout or the full packs. |
+| `dist/neqsim.zip` | Portable session skill, session-local Java MCP launcher, direct Python flash example and searchable pinned index of every public core/community agent and skill. Reading an indexed workflow requires GitHub access, a source checkout or the full packs. |
 | `dist/neqsim-public-packs.zip` | The actual public skills, code and agent definitions assembled by NeqSim's existing builder, native agent files for Claude Code and Copilot, and the version-pinned local MCP launcher. Extract to a directory and add that directory as a local marketplace. Install both `neqsim` and `neqsim-community` for the complete set. |
 
 The full packs use the upstream Copilot installer hooks. In other clients install any Python package required by a community skill into the session environment as documented by that skill. The local MCP launcher downloads the matching MCP runner when needed and supports an existing JAR through `NEQSIM_MCP_JAR`.
@@ -62,7 +62,7 @@ python -m pip install ../neqsim-public-sources/neqsim-community-skills/skills/pv
 python tests/check_session.py
 ```
 
-Update the revisions in `plugins/neqsim-session/skills/neqsim-session/references/sources.json` and regenerate the tracked index with `python tools/build.py --workspace PATH --refresh-index` when releasing a new catalog. Keep the tested wheel version and the local MCP runner version aligned. The private enterprise marketplace has its own release process.
+Update the revisions in `plugins/neqsim/skills/neqsim/references/sources.json` and regenerate the tracked index with `python tools/build.py --workspace PATH --refresh-index` when releasing a new catalog. Keep the tested wheel version and the local MCP runner version aligned. The private enterprise marketplace has its own release process.
 Also update the matching public revisions in `examples/enterprise/extension.json` and run both enterprise tests. The sample deliberately rejects stale pins.
 
 ## Directory status
@@ -73,7 +73,7 @@ This repository prepares installable packages. Public ChatGPT and Claude directo
 
 ## Engineering history (experimental)
 
-The session plugin includes an opt-in, local SQLite engineering history adapter. See the [engineering history guide](plugins/neqsim-session/skills/neqsim-session/references/engineering-history.md) for project-scoped study records, failed simulations, provenance, search, export and the engineering harness roadmap. It does not automatically collect or publish project information.
+The session plugin includes an opt-in, local SQLite engineering history adapter. See the [engineering history guide](plugins/neqsim/skills/neqsim/references/engineering-history.md) for project-scoped study records, failed simulations, provenance, search, export and the engineering harness roadmap. It does not automatically collect or publish project information.
 
 ## Community workflow availability
 
@@ -95,7 +95,7 @@ Follow [the engineering roadmap](https://github.com/equinor/neqsim/issues/5823)
 and [client checks](docs/client-checks.md). In the extracted session skill,
 run `python scripts/catalog.py "characterization composition" --kind agent --details`
 to search descriptions and inspect declared dependencies as JSON lines.
-Try the [wet-gas lab](plugins/neqsim-session/skills/neqsim-session/references/water-lab.md)
+Try the [wet-gas lab](plugins/neqsim/skills/neqsim/references/water-lab.md)
 with `python scripts/water_lab.py worked`. Use a new output directory.
 
 After building both packages and installing the CI dependencies, run

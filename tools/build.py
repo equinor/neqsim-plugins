@@ -14,8 +14,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-SESSION = ROOT / "plugins/neqsim-session"
-REFERENCES = SESSION / "skills/neqsim-session/references"
+SESSION = ROOT / "plugins/neqsim"
+REFERENCES = SESSION / "skills/neqsim/references"
 RUNTIME_VERSION = "3.31.0"
 
 
@@ -224,7 +224,7 @@ def build(args, repos):
     args.out.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory() as tmp:
         stage = Path(tmp)
-        session = stage / "neqsim-session"
+        session = stage / "neqsim"
         shutil.copytree(
             SESSION,
             session,
@@ -272,7 +272,7 @@ def build(args, repos):
             encoding="utf-8",
         )
         shutil.copy2(ROOT / "LICENSE", session / "LICENSE")
-        zip_tree(session, stage / "neqsim-session.zip")
+        zip_tree(session, stage / "neqsim.zip")
 
         full = stage / "full"
         subprocess.run(
@@ -319,7 +319,7 @@ def build(args, repos):
             path.write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")
         shutil.copy2(REFERENCES / "sources.json", full / "sources.json")
         zip_tree(full, stage / "neqsim-public-packs.zip")
-        for name in ("neqsim-session.zip", "neqsim-public-packs.zip"):
+        for name in ("neqsim.zip", "neqsim-public-packs.zip"):
             shutil.copyfile(stage / name, args.out / name)
 
 

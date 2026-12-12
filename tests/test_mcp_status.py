@@ -13,7 +13,7 @@ sys.path.insert(
     0,
     str(
         Path(__file__).resolve().parents[1]
-        / "plugins/neqsim-session/skills/neqsim-session/scripts"
+        / "plugins/neqsim/skills/neqsim/scripts"
     ),
 )
 from mcp_session import response_failed, java_environment
