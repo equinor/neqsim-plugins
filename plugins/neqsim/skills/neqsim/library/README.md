@@ -56,13 +56,15 @@ python scripts/library.py save gas-compression-export --as my-export-180 --set "
 
 This runs the changed process, and if it passes, stores it with its drawing in your private layer.
 
+A name that you have used before is refused, because the private layer has no older versions. Choose another name, or use `--replace` to replace your model. A name of a shipped case is allowed, and the command tells you that your model hides it.
+
 ## Add your own simulation
 
 ```sh
 python scripts/library.py add my_process.json --name my-export-train --description "Export train for field X" --tags gas,export
 ```
 
-The file can be a NeqSim process definition (`fluid` plus `process`), or the arguments file you gave to `runProcess` or `runDynamic`. The command runs it through NeqSim, refuses it if the quality gate fails (override with `--force`), stores it in your private layer and draws it. To build a process in the chat first, save the JSON the assistant gives you to a file, then add it.
+The file can be a NeqSim process definition (`fluid` plus `process`), or the arguments file you gave to `runProcess` or `runDynamic`. The command runs it through NeqSim, refuses it if the quality gate fails (override with `--force`) or if you already have a model with that name (`--replace` replaces it), stores it in your private layer and draws it. To build a process in the chat first, save the JSON the assistant gives you to a file, then add it.
 
 The names of units and properties are those of NeqSim's process JSON. Ask the assistant to "build the process as NeqSim JSON", or look at the cases here.
 

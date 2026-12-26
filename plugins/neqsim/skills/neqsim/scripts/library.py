@@ -534,6 +534,32 @@ def check_name(name):
         raise SystemExit("Use a name of lower-case letters, digits and hyphens, e.g. my-export-train")
 
 
+def check_free(names, replace):
+    """Stop before a private model is replaced, and tell when a name hides a shipped case."""
+    own = {c["name"] for c in discover(("user",))}
+    # Look at the files too, because a model without readable metadata is not in the list.
+    taken = [n for n in names if n in own or any((user_root() / f"{n}{end}").exists() for end in (".json", ".dynamic.json"))]
+    if taken and not replace:
+        raise SystemExit(f"'{taken[0]}' is already in your private layer. Use --replace to replace it, "
+                         "or choose another name.")
+    for case in discover(SHIPPED):
+        if case["name"] in names:
+            print(f"Note: '{case['name']}' hides the shipped case of the same name in {case['layer']}. "
+                  "`show` and `run` will use yours.")
+
+
+def read_user_file(path):
+    """Read a JSON file named by the user, with a short message when that fails."""
+    try:
+        return read_json(path)
+    except OSError as error:
+        raise SystemExit(f"Cannot read {path}: {error.strerror or error}") from None
+    except json.JSONDecodeError as error:
+        raise SystemExit(f"{path} is not valid JSON: {error.msg} in line {error.lineno}, column {error.colno}.") from None
+    except UnicodeDecodeError:
+        raise SystemExit(f"{path} is not a text file in UTF-8.") from None
+
+
 def validate_case_json(process):
     response = run_steady(process)
     summary = gate(response)
@@ -547,6 +573,7 @@ def cmd_save(args):
     if case["kind"] == "dynamic":
         raise SystemExit("Save a steady case; make its dynamic variant with `add`.")
     process = apply_sets(load_process(case), args.set)
+    check_free([args.new_name], args.replace)
     ok = True
     if not args.no_run:
         ok, summary = validate_case_json(process)
@@ -575,7 +602,7 @@ def cmd_save(args):
 
 def cmd_add(args):
     check_name(args.name)
-    raw = read_json(args.file)
+    raw = read_user_file(args.file)
     dynamic = None
     if "processJson" in raw:  # an MCP argument file, possibly a dynamic specification
         wrapper, raw = raw, raw["processJson"]
@@ -589,6 +616,7 @@ def cmd_add(args):
     if "fluid" not in raw or "process" not in raw:
         raise SystemExit("The file must be a NeqSim process definition with `fluid` and `process`.")
     steady_name = args.name if dynamic is None else args.name + "-process"
+    check_free(list(dict.fromkeys([args.name, steady_name])), args.replace)
     print(f"Checking '{args.name}' with NeqSim {RELEASE} ...")
     ok, summary = validate_case_json(raw)
     if not ok and not args.force:
@@ -800,13 +828,17 @@ def main(argv=None):
     p.add_argument("--set", action="append", metavar="UNIT.prop=value[:unit]")
     p.add_argument("--title"); p.add_argument("--description")
     p.add_argument("--classification", choices=("public", "confidential"))
-    p.add_argument("--no-run", action="store_true"); p.add_argument("--force", action="store_true")
+    p.add_argument("--no-run", action="store_true")
+    p.add_argument("--force", action="store_true", help="save also when the quality gate fails")
+    p.add_argument("--replace", action="store_true", help="replace your own model with this name")
     p.set_defaults(func=cmd_save)
 
     p = sub.add_parser("add", help="validate and store your own process JSON, with a drawing")
     p.add_argument("file"); p.add_argument("--name", required=True)
     p.add_argument("--title"); p.add_argument("--description"); p.add_argument("--tags")
-    p.add_argument("--author"); p.add_argument("--force", action="store_true")
+    p.add_argument("--author")
+    p.add_argument("--force", action="store_true", help="add also when the quality gate fails")
+    p.add_argument("--replace", action="store_true", help="replace your own model with this name")
     p.add_argument("--classification", choices=("public", "confidential"), default="confidential",
                    help="default confidential: fluids often come from real fields")
     p.set_defaults(func=cmd_add)
