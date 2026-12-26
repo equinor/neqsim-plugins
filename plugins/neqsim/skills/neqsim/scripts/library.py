@@ -677,7 +677,7 @@ def cmd_share(args):
 
 def entry(c):
     meta, process = c["meta"], load_process(c)
-    rel = lambda p: str(Path(p).relative_to(LIB)) if str(p).startswith(str(LIB)) else str(p)
+    rel = lambda p: Path(p).relative_to(LIB).as_posix() if str(p).startswith(str(LIB)) else str(p)
     return {
         "name": c["name"], "layer": c["layer"], "kind": c["kind"],
         "status": meta.get("status"), "title": meta.get("title"),

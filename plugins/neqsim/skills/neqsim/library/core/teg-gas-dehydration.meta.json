@@ -25,7 +25,7 @@
   ],
   "notes": [
     "The contactor is a 4-tray DistillationColumn without reboiler or condenser, because the JSON builder does not wire SimpleTEGAbsorber (NeqSim-Colab #528). It is a screening stand-in with no TEG-specific water correlation.",
-    "Reboiler and condenser temperatures are given in kelvin: the builder ignores the unit (NeqSim-Colab #529).",
+    "The reboiler temperature is given in kelvin: the builder ignores the unit (NeqSim-Colab #529). The condenser is set by the reflux ratio alone, and its temperature is a result (about 103 C).",
     "No stripping gas, no TEG make-up and no still-vent treatment. Lean TEG reaches about 98.5 wt% at 200 C and 1.3 bara; dry gas holds about 64 ppm(mol) water. Treat these as screening numbers, not a dew-point guarantee.",
     "The lean TEG circulation (5,500 kg/h) is the first entry of `flowRates` on the `lean TEG draw-off` splitter and the flow of `lean TEG guess`: change both in the JSON together.",
     "Two tear streams (lean TEG guess, hot lean TEG guess) carry the recycles; read the convergence of both before trusting a changed case.",
@@ -34,8 +34,8 @@
   "source": "EvenSol/neqsim-plugins",
   "drawingTitle": "TEG gas dehydration",
   "drawingKnownIssues": "Independent review of the drawing (NeqSim 3.32.0 exporter) returned it with these defects, none of them in the process: the regenerator, condenser and duty labels overprint; a line crosses the lean/rich exchanger label; five line crossings; the lean TEG return (stream 12) is a long line with a dangling end and the hot and cold exchanger connections are hard to tell apart; the condenser gas line doubles back into its boundary box; the wet gas enters mid-column although it is fed to tray 0; TEG-rich liquids carry a 'water' suffix because the exporter names the aqueous phase; the excess-TEG boundary carries 0 kg/h; stream 10 has no number diamond. Read the flowsheet from the stream table and the JSON, not from the line routing.",
-  "processSha256": "016deec6e22471399acf7fb79c99523a11050661e8dab347bb114f3bc1eb8cf1",
-  "drawioFor": "016deec6e22471399acf7fb79c99523a11050661e8dab347bb114f3bc1eb8cf1",
+  "processSha256": "ed2cbb29fb4f01ad418e4df5158897714252a96853b0cc61e481682a1596e2c8",
+  "drawioFor": "ed2cbb29fb4f01ad418e4df5158897714252a96853b0cc61e481682a1596e2c8",
   "drawingReview": {
     "neqsim": "3.32.0",
     "sheets": [
