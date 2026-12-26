@@ -121,7 +121,7 @@ python scripts/library.py                      # the list
 python scripts/library.py show NAME            # description, units, parameters, drawing
 python scripts/library.py run NAME --set "UNIT.property=value:unit"
 python scripts/library.py save NAME --as MY_NAME --set "..."
-python scripts/library.py add FILE --name MY_NAME
+python scripts/library.py add FILE --name MY_NAME   # a used name is refused; ask the user before --replace
 python scripts/library.py share MY_NAME        # copy a public case for a pull request
 ```
 
