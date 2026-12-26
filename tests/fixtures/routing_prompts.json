@@ -153,6 +153,116 @@
    "class": "study"
   },
   {
+   "id": "relief-valve",
+   "prompt": "Size a relief valve for a fire case on a separator",
+   "expect": [
+    "neqsim-psv-orifice-screening"
+   ],
+   "forbid": [],
+   "status": "pass",
+   "class": "study"
+  },
+  {
+   "id": "blow-down",
+   "prompt": "How long does it take to blow down the HP separator and how cold does it get",
+   "expect": [
+    "safety-depressuring"
+   ],
+   "forbid": [],
+   "status": "pass",
+   "class": "study"
+  },
+  {
+   "id": "corrode",
+   "prompt": "Will the export pipeline corrode with 3 percent CO2 and some water",
+   "expect": [
+    "neqsim-co2-corrosion-profile"
+   ],
+   "forbid": [],
+   "status": "pass",
+   "class": "study"
+  },
+  {
+   "id": "surge-trip",
+   "prompt": "Is there a surge risk when the compressor trips",
+   "expect": [
+    "compressor-antisurge-agent"
+   ],
+   "forbid": [],
+   "status": "pass",
+   "class": "study"
+  },
+  {
+   "id": "compressor-cost",
+   "prompt": "What does a new compressor cost",
+   "expect": [
+    "neqsim-equipment-cost-estimation"
+   ],
+   "forbid": [],
+   "status": "pass",
+   "class": "study"
+  },
+  {
+   "id": "profitable",
+   "prompt": "Is this field development profitable at 60 dollars per barrel",
+   "expect": [
+    "field-development-economics-agent"
+   ],
+   "forbid": [],
+   "status": "pass",
+   "class": "study"
+  },
+  {
+   "id": "distillation",
+   "prompt": "Separate ethane and propane in a distillation column",
+   "expect": [
+    "neqsim-distillation-design"
+   ],
+   "forbid": [],
+   "status": "pass",
+   "class": "study"
+  },
+  {
+   "id": "hydrogen",
+   "prompt": "Make hydrogen from natural gas with carbon capture",
+   "expect": [
+    "ccs-hydrogen"
+   ],
+   "forbid": [],
+   "status": "pass",
+   "class": "study"
+  },
+  {
+   "id": "liquefy",
+   "prompt": "Liquefy natural gas with a mixed refrigerant, what power is needed",
+   "expect": [
+    "neqsim-lng-liquefaction"
+   ],
+   "forbid": [],
+   "status": "pass",
+   "class": "study"
+  },
+  {
+   "id": "sour-amine",
+   "prompt": "Remove H2S from sour gas with amine",
+   "expect": [
+    "neqsim-acid-gas-treating"
+   ],
+   "forbid": [],
+   "status": "pass",
+   "class": "study"
+  },
+  {
+   "id": "valve-surge",
+   "prompt": "What pressure surge do we get when the valve closes fast",
+   "expect": [
+    "neqsim-water-hammer"
+   ],
+   "forbid": [],
+   "status": "pass",
+   "class": "study"
+  },
+  {
    "id": "flash",
    "prompt": "flash methane and water at 20 C and 50 bara",
    "expect": [],

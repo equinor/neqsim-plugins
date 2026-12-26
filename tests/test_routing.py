@@ -51,7 +51,7 @@ class Routing(unittest.TestCase):
             "--no-receipt",
         )
         route = json.loads(result.stdout)
-        ids = [item["id"] for item in route["workflows"]]
+        ids = [item["id"] for item in route["workflows"] if item["role"] == "selected"]
         self.assertEqual(route["route"], "study plan")
         self.assertEqual(ids, ["pvt-agent", "fluid-characterization-agent"])
         skills = {
@@ -77,6 +77,24 @@ class Routing(unittest.TestCase):
         self.assertIn("selected", roles)
         self.assertIn("candidate", roles)
         self.assertTrue(all(item["read"] is False for item in data["workflows"]))
+
+    def test_study_plan_lists_the_catalog_matches_too(self):
+        request = "Size a relief valve for a fire case on a separator"
+        receipt = self.work / "relief.json"
+        result = self.run_script("route.py", request, "--receipt", str(receipt))
+        roles = {item["id"]: item["role"] for item in json.loads(receipt.read_text())["workflows"]}
+        self.assertEqual(roles["process-engineer-agent"], "selected")
+        self.assertEqual(roles["neqsim-psv-orifice-screening"], "selected")
+        self.assertEqual(roles["neqsim-relief-load-screening"], "candidate")
+        self.assertIn("--read neqsim-psv-orifice-screening", result.stdout)
+        self.assertNotIn("--read neqsim-relief-load-screening", result.stdout)
+        self.assertNotIn("No good match", result.stdout)
+
+    def test_poor_match_is_reported(self):
+        request = "How accurate is my gas metering station"
+        self.assertIn("No good match", self.run_script("route.py", request, "--no-receipt").stdout)
+        output = json.loads(self.run_script("route.py", request, "--json", "--no-receipt").stdout)
+        self.assertFalse(output["good_match"])
 
     def test_request_without_a_match_fails(self):
         result = self.run_script("route.py", "zzzzqq xxyyzz", "--no-receipt", check=False)
@@ -271,11 +289,13 @@ class Routing(unittest.TestCase):
     def test_specialist_scope_and_combined_studies(self):
         def agents(request):
             result = self.run_script("route.py", request, "--json", "--no-receipt")
-            return [row["id"] for row in json.loads(result.stdout)["workflows"]]
+            return [row["id"] for row in json.loads(result.stdout)["workflows"]
+                    if row["role"] == "selected"]
 
         self.assertIn("ccs-transport-agent", agents("Screen the pipeline for dense CO₂ transport"))
         self.assertNotIn("ccs-transport-agent", agents("Flash pipeline gas with trace CO2"))
         self.assertNotIn("teg-dehydration-agent", agents("Flash methane with trace TEG"))
+        self.assertEqual(agents("Flash methane and water"), ["pvt-agent"])
         self.assertNotIn("artificial-lift-agent", agents("check well composition and phase fractions"))
         self.assertIn("production-optimization-agent", agents("Optimize the flow assurance screening case"))
         self.assertEqual(agents("Characterize this oil sample before gas lift"),
