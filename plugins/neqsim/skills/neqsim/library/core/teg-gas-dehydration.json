@@ -179,10 +179,6 @@
           473.15,
           "K"
         ],
-        "condenserTemperature": [
-          373.15,
-          "K"
-        ],
         "refluxRatio": 0.3,
         "topPressure": 1.2,
         "bottomPressure": 1.3
