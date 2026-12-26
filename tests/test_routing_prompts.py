@@ -21,11 +21,9 @@ def route(prompt):
         return None
     ids = set()
     output = json.loads(result.stdout)
-    # Only the first catalog match gets a read command. Alternatives are
+    # Only selected workflows get a read command. Candidates are
     # discovery hints and cannot satisfy a specialist handoff.
-    selected = output["workflows"]
-    if output["route"] == "catalog search":
-        selected = selected[:1]
+    selected = [item for item in output["workflows"] if item["role"] == "selected"]
     for item in selected:
         ids.add(item["id"])
         ids.update(skill["id"] for skill in item["required_skills"])
