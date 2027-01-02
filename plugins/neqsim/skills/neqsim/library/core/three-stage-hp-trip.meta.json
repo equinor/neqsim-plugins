@@ -13,12 +13,12 @@
   "classification": "public",
   "notes": [
     "Demonstration of the mechanics, not a validated blowdown or trip study.",
-    "In 4.0.0-alpha.1 the quality gate gives a warning, because after the trip the IP and LP separator pressures rise far above their start values of 18 and 5 bara. NeqSim 3.32.0 said passed for the same behaviour. Read the trends."
+    "The shared 47 t/h case trips at 2 s. IP and LP pressures rise far above their starting values. Review the separator levels and saturated controllers before interpreting the trends."
   ],
   "validated": {
-    "neqsim": "4.0.0-alpha.1",
-    "date": "2026-12-26",
+    "neqsim": "4.0.0-alpha.2",
+    "date": "2027-01-02",
     "gate": "warning",
-    "notes": "Trip at 2.0 s; PT-IP max 43.3, PT-LP max 50.1 bara; 120 steps, about 40 s of run time."
+    "notes": "120 steps of 0.5 s. Trip demanded at 2.0 s. PT-IP reaches 43.6 bara and PT-LP 51.1 bara. LP level warning. LIC-IP and ASC-LP spend most of the run at a limit."
   }
 }

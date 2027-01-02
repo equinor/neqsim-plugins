@@ -20,10 +20,35 @@ The same list, with a one-line description of each case, is in [INDEX.md](INDEX.
 | `gas-compression-export` | steady | SRK | Lean gas from 20 to 150 bara in two stages with scrubbers and coolers |
 | `rich-gas-jt-dewpoint-control` | steady | PR | Hydrocarbon dewpoint control with a JT valve and cold separator |
 | `wet-gas-cooling-water-knockout-cpa` | steady | CPA | Water-saturated gas cooled to 15 C, with a free-water separator |
-| `three-stage-separation-recompression` | steady | SRK | NeqSim's example with an added LP suction scrubber (23 units), controllers, anti-surge and an ESD trip |
+| `three-stage-separation-recompression` | steady | SRK | 47 t/h, LP suction scrubber, speed-controlled recompression and two recycles |
 | `three-stage-hp-trip` | dynamic | SRK | The same plant, feed pressure rise and high-pressure trip. A demonstration, see below |
 
 The `experimental/` folder holds two more steady cases and their dynamic versions that do **not** hold in NeqSim 3.32.0. They are there for someone who can tune them.
+
+## Can the compressors reach 18 and 55 bara?
+
+Run the packaged SRK case on the pinned Java MCP runner from the skill folder.
+
+```sh
+python scripts/library.py run three-stage-separation-recompression --no-diagram
+python scripts/library.py run three-stage-separation-recompression --set Feed.flowRate=50000:kg/hr --no-diagram --out over-range
+```
+
+At 47 t/h, NeqSim solves for LP and IP compressor speed on the original
+synthetic maps. The reference run gives about 2,964 and 2,954 rpm, 213.6 kW
+combined shaft power and 18.29 t/h export gas at 55 bara. Check both recycle
+returns and include the suction scrubber and both knockout liquids in the
+overall balance. The equipment sizing warning still applies.
+
+The second run is a negative test. At 50 t/h, fixing both speeds at 3,000 rpm
+would deliver only 17.72 and 53.01 bara. Solving for the targets requires
+speeds above the map maximum. Expect `COMPRESSOR_OUTSIDE_MAP` and exit 2.
+A converged extrapolation cannot establish compressor capacity.
+
+The shared `three-stage-hp-trip` case starts from the 47 t/h model.
+The 60 s demonstration demands a trip at 2 s and returns a warning.
+The large separator pressure excursions and sustained controller limits
+require review before any engineering use.
 
 ## See the process
 

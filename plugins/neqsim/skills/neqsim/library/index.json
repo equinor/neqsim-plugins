@@ -118,7 +118,7 @@
       "kind": "steady",
       "status": "tested",
       "title": "Three-stage separation with recompression, controls and ESD trip",
-      "description": "NeqSim's own example with an added LP suction scrubber, 23 units: HP, IP and LP separators, heated condensate flash, two recompression trains with anti-surge, level controllers and a high-pressure trip on the inlet.",
+      "description": "Synthetic 47 t/h feed through three separation stages, a heated condensate flash and LP suction scrubber. Both compressors solve speed on their maps for 18 and 55 bara. Includes anti-surge recycles, level controllers and a high-pressure trip.",
       "tags": [
         "separation",
         "recompression",

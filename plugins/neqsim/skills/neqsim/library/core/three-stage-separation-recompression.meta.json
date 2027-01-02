@@ -1,6 +1,6 @@
 {
   "title": "Three-stage separation with recompression, controls and ESD trip",
-  "description": "NeqSim's own example with an added LP suction scrubber, 23 units: HP, IP and LP separators, heated condensate flash, two recompression trains with anti-surge, level controllers and a high-pressure trip on the inlet.",
+  "description": "Synthetic 47 t/h feed through three separation stages, a heated condensate flash and LP suction scrubber. Both compressors solve speed on their maps for 18 and 55 bara. Includes anti-surge recycles, level controllers and a high-pressure trip.",
   "kind": "steady",
   "status": "tested",
   "tags": [
@@ -23,14 +23,14 @@
     }
   ],
   "validated": {
-    "neqsim": "4.0.0-alpha.1",
-    "date": "2026-12-26",
+    "neqsim": "4.0.0-alpha.2",
+    "date": "2027-01-02",
     "gate": "passed",
-    "notes": "The original example sends 0.70 mass% liquid to the LP compressor, which NeqSim 4.0.0-alpha.1 reports as COMPRESSOR_LIQUID_INLET. The LP suction scrubber removes it. Reports a MIXER_PRESSURE_MISMATCH warning for the Export mixer (53.0 against 55.0 bara). The reply is truncated unless includeStreamSummary is set, which `run` does."
+    "notes": "47 t/h synthetic feed. Solve speed on both original maps for 18 and 55 bara. The 45 t/h and 343.15 K examples pass separately. At 50 t/h both compressors would need speeds above 3000 rpm. Equipment sizing remains incomplete."
   },
-  "source": "equinor/neqsim examples/process-json, with an LP suction scrubber added",
-  "processSha256": "f7623a0baec8bcb0c4bf9fd27a9eee1ec7eb712996a94781f3140a3290fc4495",
-  "drawioFor": "f7623a0baec8bcb0c4bf9fd27a9eee1ec7eb712996a94781f3140a3290fc4495",
+  "source": "equinor/neqsim examples/process-json with an LP suction scrubber, 47 t/h feed and compressor speed solving",
+  "processSha256": "430b04a148063093b8a4eb8ecd8b98d5c42c14bf794fff1dd0bad9386416560a",
+  "drawioFor": "430b04a148063093b8a4eb8ecd8b98d5c42c14bf794fff1dd0bad9386416560a",
   "drawingReview": {
     "neqsim": "3.32.0",
     "sheets": [
@@ -41,5 +41,5 @@
     ],
     "blocking": false
   },
-  "drawingKnownIssues": "Redrawn for the added LP suction scrubber and not independently reviewed again. The exporter reports two stream numbers that overlap at the LP suction mixer on sheet 3. From the review of the drawing before the scrubber was added: on sheets 1 and 2 the gas and liquid lines of each separator cross because the exporter stacks the boundary connectors liquid above gas; streams 12 and 13 at the stabiliser flash outlets overlap on one line with one arrowhead and no junction dot; the Export mixer on sheet 4 has no junction dot; recycle returns have no arrowhead on the long segment. All units and all sheet cross-references match the process JSON."
+  "drawingKnownIssues": "Draft at 47 t/h. Retain the known layout limitations pending independent drawing review. The exporter reports two stream numbers that overlap at the LP suction mixer on sheet 3. From the review of the drawing before the scrubber was added: on sheets 1 and 2 the gas and liquid lines of each separator cross because the exporter stacks the boundary connectors liquid above gas; streams 12 and 13 at the stabiliser flash outlets overlap on one line with one arrowhead and no junction dot; the Export mixer on sheet 4 has no junction dot; recycle returns have no arrowhead on the long segment. All units and all sheet cross-references match the process JSON."
 }

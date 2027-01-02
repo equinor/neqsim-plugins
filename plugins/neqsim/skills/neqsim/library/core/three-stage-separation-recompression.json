@@ -20,7 +20,7 @@
       "name": "Feed",
       "properties": {
         "flowRate": [
-          50000,
+          47000,
           "kg/hr"
         ]
       }
@@ -149,6 +149,7 @@
           }
         },
         "speed": 3000.0,
+        "solveSpeed": true,
         "surgeControlMargin": 0.1
       }
     },
@@ -247,6 +248,7 @@
           }
         },
         "speed": 3000.0,
+        "solveSpeed": true,
         "surgeControlMargin": 0.1
       }
     },

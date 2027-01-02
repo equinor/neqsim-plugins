@@ -578,6 +578,10 @@ def main():
         assert stdio_payload["provenance"]["converged"]
         check_flash_batch(scripts, example)
         check_pinned_calculation_regressions(scripts)
+        subprocess.run(
+            [sys.executable, "-IS", ROOT / "tests/check_recompression.py", scripts],
+            check=True,
+        )
         check_envelope_options(scripts)
         check_native_batch(scripts, example)
         advertised = json.loads(
